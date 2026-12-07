@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | CarePath AI</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/charts.js" defer></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">c</span><span>CarePath <b>AI</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a class="nav-link" href="about.html" data-en="How it works" data-ar="كيف يعمل">How it works</a>
+      <a class="nav-link" href="roadmap.html" data-en="Your roadmap" data-ar="خطة الأسبوع">Your roadmap</a>
+      <a class="nav-link active" href="dashboard.html" data-en="Dashboard" data-ar="لوحة المتابعة">Dashboard</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="language-toggle" id="languageToggle" type="button">العربية</button>
+    </nav>
+  </header>
 
+  <main class="page-main container">
+    <div class="page-heading reveal">
+      <span class="section-kicker" data-en="YOUR OVERVIEW" data-ar="نظرة عامة">YOUR OVERVIEW</span>
+      <h1 data-en="Your wellbeing, <em>at a glance.</em>" data-ar="رفاهيتك، <em>في لمحة.</em>">Your wellbeing, <em>at a glance.</em></h1>
+      <p data-en="A simple place to review your latest check-in and keep track of your next steps." data-ar="مكان بسيط لمراجعة آخر تقييم ومتابعة خطواتك الجاية.">A simple place to review your latest check-in and keep track of your next steps.</p>
+    </div>
+
+    <!-- بانر يظهر لما تكون البيانات تجريبية (Sample) -->
+    <div id="demoBanner" class="content-card empty-state" hidden style="background: var(--amber-light); border-color: var(--amber); flex-direction: row; align-items: center; justify-content: space-between; text-align: left; padding: 16px 24px; margin-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span style="font-size: 1.5rem;">👋</span>
+        <div>
+          <strong style="color: var(--amber-dark); display: block; margin-bottom: 4px;" data-en="You're viewing a sample dashboard" data-ar="إنت بتشوف لوحة متابعة تجريبية">You're viewing a sample dashboard</strong>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--muted);" data-en="These are demo numbers. Complete your own check-in to see your real insights." data-ar="دي أرقام تجريبية. اعمل تقييمك عشان تشوف بياناتك الحقيقية.">These are demo numbers. Complete your own check-in to see your real insights.</p>
+        </div>
+      </div>
+      <a class="button button-primary" href="assessment.html" style="white-space: nowrap;">
+        <span data-en="Start assessment" data-ar="ابدأ التقييم">Start assessment</span>
+        <span class="button-arrow">↗</span>
+      </a>
+    </div>
+
+    <!-- حاوية الداشبورد -->
+    <div id="dashboardContent" hidden>
+      <div class="dashboard-hero">
+        <div class="wellness-hero-card">
+          <span class="small-label" data-en="WELLNESS SCORE" data-ar="درجة الرفاهية">WELLNESS SCORE</span>
+          <strong id="wellnessScore">—</strong>
+          <p id="wellnessLabel" class="wellness-label">—</p>
+          <div class="wellness-bar"><span id="wellnessBar"></span></div>
+        </div>
+
+        <div class="cluster-hero-card">
+          <span class="small-label" data-en="YOUR LIFESTYLE CLUSTER" data-ar="مجموعة نمط حياتك">YOUR LIFESTYLE CLUSTER</span>
+          <strong id="clusterBadge">—</strong>
+          <p id="clusterDesc" class="cluster-desc">—</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="dashboardStats">
+        <article class="stat-card stat-sleep">
+          <span class="stat-icon">🌙</span>
+          <span class="stat-label" data-en="Sleep" data-ar="النوم">Sleep</span>
+          <strong id="sleepStat">—</strong>
+          <small id="sleepStatus" class="stat-status">—</small>
+        </article>
+        <article class="stat-card stat-activity">
+          <span class="stat-icon">🏃</span>
+          <span class="stat-label" data-en="Weekly activity" data-ar="النشاط الأسبوعي">Weekly activity</span>
+          <strong id="activityStat">—</strong>
+          <small id="activityStatus" class="stat-status">—</small>
+        </article>
+        <article class="stat-card stat-stress">
+          <span class="stat-icon">🧘</span>
+          <span class="stat-label" data-en="Stress score" data-ar="درجة التوتر">Stress score</span>
+          <strong id="stressStat">—</strong>
+          <small id="stressStatus" class="stat-status">—</small>
+        </article>
+      </div>
+
+      <div class="dashboard-charts-grid">
+        <div class="chart-card">
+          <h3 data-en="You vs. cluster average" data-ar="أنت مقابل متوسط مجموعتك">You vs. cluster average</h3>
+          <div class="chart-wrap"><canvas id="dashboardRadar"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3 data-en="Your current snapshot" data-ar="لمحة عن وضعك الحالي">Your current snapshot</h3>
+          <div class="chart-wrap"><canvas id="dashboardSnapshot"></canvas></div>
+        </div>
+      </div>
+
+      <section class="content-card">
+        <span class="section-kicker" data-en="YOUR LATEST CHECK-IN" data-ar="آخر تقييم ليك">YOUR LATEST CHECK-IN</span>
+        <h2 id="dashboardTitle">Your latest assessment</h2>
+        <div id="dashboardSummary"></div>
+      </section>
+
+      <section class="content-card recommendations-card">
+        <span class="section-kicker" data-en="RECOMMENDATIONS" data-ar="التوصيات">RECOMMENDATIONS</span>
+        <h2 data-en="Your next small steps" data-ar="خطواتك الصغيرة الجاية">Your next small steps</h2>
+        <div id="recommendationsList" class="recommendations-list"></div>
+        <a class="button button-primary" href="roadmap.html">
+          <span data-en="Open your roadmap" data-ar="افتح خطة الأسبوع">Open your roadmap</span>
+          <span class="button-arrow">↗</span>
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="brand" href="index.html"><span class="brand-mark">c</span><span>CarePath <b>AI</b></span></a>
+    <p data-en="Small steps toward a more balanced routine." data-ar="خطوات بسيطة نحو روتين أكثر توازنًا.">Small steps toward a more balanced routine.</p>
+    <span>© CarePath AI</span>
+  </footer>
+</body>
+</html>
