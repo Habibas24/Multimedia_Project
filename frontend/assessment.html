@@ -1,1 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment | CarePath AI</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/assessment.js" defer></script>
+  <script src="js/charts.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">c</span><span>CarePath <b>AI</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a class="nav-link" href="about.html" data-en="How it works" data-ar="كيف يعمل">How it works</a>
+      <a class="nav-link" href="roadmap.html" data-en="Your roadmap" data-ar="خطة الأسبوع">Your roadmap</a>
+      <a class="nav-link" href="dashboard.html" data-en="Dashboard" data-ar="لوحة المتابعة">Dashboard</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="language-toggle" id="languageToggle" type="button">العربية</button>
+    </nav>
+  </header>
 
+  <main class="page-main container">
+    <div class="page-heading reveal">
+      <span class="section-kicker" data-en="YOUR CHECK-IN" data-ar="تقييمك">YOUR CHECK-IN</span>
+      <h1 data-en="Start with <em>your everyday habits.</em>" data-ar="ابدأ بـ<em>عاداتك اليومية.</em>">Start with <em>your everyday habits.</em></h1>
+      <p data-en="Share a few details to get a simple summary and suggestions based on your responses." data-ar="شارك شوية تفاصيل عشان تحصل على ملخص بسيط واقتراحات على حسب إجاباتك.">Share a few details to get a simple summary and suggestions based on your responses.</p>
+    </div>
+
+    <form id="assessmentForm" class="content-card">
+      <section class="form-section">
+        <div class="form-section-head">
+          <span class="form-icon form-icon-sleep">🌙</span>
+          <div>
+            <h2 data-en="Sleep" data-ar="النوم">Sleep</h2>
+            <p data-en="About how many hours do you usually sleep each night?" data-ar="كام ساعة تقريبًا بتنام كل ليلة؟">About how many hours do you usually sleep each night?</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="sleepHours" data-en="Hours of sleep" data-ar="ساعات النوم">Hours of sleep</label>
+          <input id="sleepHours" name="sleep_hours" type="number" min="0" max="24" step="0.5" placeholder="e.g. 7.5" required>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="form-section-head">
+          <span class="form-icon form-icon-activity">🏃</span>
+          <div>
+            <h2 data-en="Physical activity" data-ar="النشاط البدني">Physical activity</h2>
+            <p data-en="Estimate your weekly activity. If you are unsure, use your best estimate." data-ar="قدّر نشاطك الأسبوعي. لو مش متأكد، استخدم أفضل تقدير.">Estimate your weekly activity. If you are unsure, use your best estimate.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="activityDays" data-en="Days per week" data-ar="أيام في الأسبوع">Days per week</label>
+            <input id="activityDays" name="activity_days" type="number" min="0" max="7" step="1" placeholder="e.g. 3" required>
+          </div>
+          <div class="field">
+            <label for="activityMinutes" data-en="Minutes per active day" data-ar="دقائق في اليوم النشط">Minutes per active day</label>
+            <input id="activityMinutes" name="activity_minutes" type="number" min="0" max="1440" step="1" placeholder="e.g. 30" required>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="form-section-head">
+          <span class="form-icon form-icon-stress">🧘</span>
+          <div>
+            <h2 data-en="Stress check-in" data-ar="تقييم التوتر">Stress check-in</h2>
+            <p data-en="Choose the response that best describes how often each statement applied to you recently." data-ar="اختار الرد اللي يوصف أكتر كام مرة العبارة دي انطبقت عليك مؤخرًا.">Choose the response that best describes how often each statement applied to you recently.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="stressScore" data-en="Overall stress score (0–21)" data-ar="درجة التوتر العامة (0–21)">Overall stress score (0–21)</label>
+          <input id="stressScore" name="stress_score" type="number" min="0" max="21" step="1" placeholder="Enter a score from 0 to 21" required>
+          <small data-en="This field is a simple numeric score for the current API integration." data-ar="الحقل ده رقم بسيط للتكامل الحالي مع الـ API.">This field is a simple numeric score for the current API integration.</small>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button class="button button-primary" type="submit">
+          <span data-en="Get my summary" data-ar="اعرض ملخصي">Get my summary</span>
+          <span class="button-arrow">↗</span>
+        </button>
+        <p class="form-message" id="formMessage" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <!-- الـ Result Card -->
+    <section class="content-card result-card" id="assessmentResult" hidden>
+      <div class="result-head">
+        <span class="section-kicker" data-en="YOUR SUMMARY" data-ar="ملخصك">YOUR SUMMARY</span>
+        <h2 id="resultTitle">Your check-in is ready</h2>
+        <div id="resultContent"></div>
+      </div>
+
+      <!-- زرار إظهار الرسومات -->
+      <div class="form-actions" style="padding-top: 10px; border-top: 1px solid var(--line-soft); margin-top: 20px;">
+        <button class="button button-primary" type="button" id="showChartsBtn">
+          <span data-en="View charts" data-ar="عرض الرسومات">View charts</span>
+          <span class="button-arrow">↗</span>
+        </button>
+      </div>
+
+      <!-- حاوية الرسومات (مخفية في الأول) -->
+      <div id="chartsContainer" class="result-charts" hidden style="margin-top: 30px;">
+        <div class="chart-card">
+          <h3 data-en="You vs. your cluster" data-ar="أنت مقابل مجموعتك">You vs. your cluster</h3>
+          <div class="chart-wrap"><canvas id="assessmentRadar"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3 data-en="Your current snapshot" data-ar="لمحة عن وضعك الحالي">Your current snapshot</h3>
+          <div class="chart-wrap"><canvas id="assessmentBar"></canvas></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="brand" href="index.html"><span class="brand-mark">c</span><span>CarePath <b>AI</b></span></a>
+    <p data-en="Small steps toward a more balanced routine." data-ar="خطوات بسيطة نحو روتين أكثر توازنًا.">Small steps toward a more balanced routine.</p>
+    <span>© CarePath AI</span>
+  </footer>
+</body>
+</html>
