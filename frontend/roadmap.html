@@ -1,1 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weekly Roadmap | CarePath AI</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <script src="js/app.js" defer></script>
+  <script src="js/roadmap.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">c</span><span>CarePath <b>AI</b></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="nav-links" id="navLinks">
+      <a class="nav-link" href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a class="nav-link" href="about.html" data-en="How it works" data-ar="كيف يعمل">How it works</a>
+      <a class="nav-link active" href="roadmap.html" data-en="Your roadmap" data-ar="خطة الأسبوع">Your roadmap</a>
+      <a class="nav-link" href="dashboard.html" data-en="Dashboard" data-ar="لوحة المتابعة">Dashboard</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+      <button class="language-toggle" id="languageToggle" type="button">العربية</button>
+    </nav>
+  </header>
 
+  <main class="page-main container">
+    <div class="page-heading reveal">
+      <span class="section-kicker" data-en="YOUR WEEK, ONE STEP AT A TIME" data-ar="أسبوعك، خطوة بخطوة">YOUR WEEK, ONE STEP AT A TIME</span>
+      <h1 data-en="A calmer plan for <em>your week.</em>" data-ar="خطة أهدى <em>لأسبوعك.</em>">A calmer plan for <em>your week.</em></h1>
+      <p data-en="Choose a few small actions you want to focus on. You can check them off as you go." data-ar="اختار كام خطوة صغيرة تحب تركز عليهم. وتقدر تعلم عليهم أول ما تخلصهم.">Choose a few small actions you want to focus on. You can check them off as you go.</p>
+    </div>
+
+    <section class="content-card roadmap-card">
+      <div class="roadmap-progress-wrap">
+        <div class="roadmap-progress-bar"><span id="roadmapBar"></span></div>
+        <p class="form-message" id="roadmapProgress" aria-live="polite">0 of 4 steps completed</p>
+      </div>
+
+      <div class="roadmap-list">
+        <label class="roadmap-item">
+          <input type="checkbox">
+          <span class="check-mark">✓</span>
+          <span class="roadmap-text">
+            <strong data-en="Make space for a consistent sleep routine" data-ar="خصّص وقت لروتين نوم ثابت">Make space for a consistent sleep routine</strong>
+            <small data-en="Choose a realistic bedtime and wake-up time to aim for this week." data-ar="اختار وقت نوم وصحيان واقعي تحاول توصلهم الأسبوع ده.">Choose a realistic bedtime and wake-up time to aim for this week.</small>
+          </span>
+        </label>
+        <label class="roadmap-item">
+          <input type="checkbox">
+          <span class="check-mark">✓</span>
+          <span class="roadmap-text">
+            <strong data-en="Add a little movement" data-ar="ضيف شوية حركة">Add a little movement</strong>
+            <small data-en="Pick an activity that feels manageable and fits your schedule." data-ar="اختار نشاط تحسه سهل ويمشي مع جدولك.">Pick an activity that feels manageable and fits your schedule.</small>
+          </span>
+        </label>
+        <label class="roadmap-item">
+          <input type="checkbox">
+          <span class="check-mark">✓</span>
+          <span class="roadmap-text">
+            <strong data-en="Take a short pause during the day" data-ar="خد بريك قصير خلال اليوم">Take a short pause during the day</strong>
+            <small data-en="Set aside a few minutes to slow down and reset." data-ar="خصّص كام دقيقة تهدى فيها وترجع تركّز.">Set aside a few minutes to slow down and reset.</small>
+          </span>
+        </label>
+        <label class="roadmap-item">
+          <input type="checkbox">
+          <span class="check-mark">✓</span>
+          <span class="roadmap-text">
+            <strong data-en="Reflect on what helped" data-ar="فكر في اللي ساعدك">Reflect on what helped</strong>
+            <small data-en="At the end of the week, notice which small action felt useful." data-ar="في آخر الأسبوع، لاحظ أنهي خطوة حسيتها مفيدة.">At the end of the week, notice which small action felt useful.</small>
+          </span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <a class="brand" href="index.html"><span class="brand-mark">c</span><span>CarePath <b>AI</b></span></a>
+    <p data-en="Small steps toward a more balanced routine." data-ar="خطوات بسيطة نحو روتين أكثر توازنًا.">Small steps toward a more balanced routine.</p>
+    <span>© CarePath AI</span>
+  </footer>
+</body>
+</html>
